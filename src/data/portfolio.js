@@ -952,7 +952,7 @@ export const projects = [
     category: 'Robotics',
     role: 'Reinforcement learning · Perception · Electronics · Mechanical design',
     description: 'A robotic air-hockey table: a camera tracks the puck, and a policy trained in simulation decides where the mallet should go.',
-    heroCaption: 'The gantry prototype on the table, moved by hand. No motors are driving it yet.',
+    heroCaption: 'The powered gantry prototype mounted on the air hockey table.',
     image: '/images/air-hockey/gantry-poster.jpg',
     heroImage: '/images/air-hockey/gantry-poster.jpg',
     tags: ['Reinforcement Learning', 'Computer Vision', 'PCB Design', 'Simulation'],
@@ -976,8 +976,8 @@ export const projects = [
         note: 'A webcam colour tracker follows the puck, with a latency test.',
       },
       {
-        title: 'Hardware is not built yet',
-        note: 'The gantry is moved by hand. No motors, firmware or hardware control yet, and the breakout PCB is designed but not ordered.',
+        title: 'Gantry prototype is powered',
+        note: 'The gantry is on the table and has been powered. No policy controls it yet, and the breakout PCB is designed but not ordered.',
       },
     ],
     sections: [
@@ -988,12 +988,12 @@ export const projects = [
         split: true,
         paragraphs: [
           'A personal robotics project: a robotic air-hockey table in which a camera tracks the puck, a policy trained in simulation decides where the mallet should go, and an ESP32 is planned to drive two brushed DC motors.',
-          'The software side runs today. I wrote a Pygame air-hockey simulator and a PPO agent from scratch that beats scripted opponents in simulation, a webcam puck tracker, and a latency test for the camera. The hardware is earlier: I designed a breakout PCB that has not been ordered, and I have a rail-and-belt gantry prototype on the table that I have only moved by hand. No policy has controlled a real mallet and no firmware has driven a motor.',
+          'The software side runs today. I wrote a Pygame air-hockey simulator and a PPO agent from scratch that beats scripted opponents in simulation, a webcam puck tracker, and a latency test for the camera. The hardware is earlier: I designed a breakout PCB that has not been ordered, and I have a powered rail-and-belt gantry prototype on the table. No policy has controlled a real mallet yet.',
         ],
         video: {
           src: '/videos/air-hockey-gantry.mp4',
           poster: '/images/air-hockey/gantry-poster.jpg',
-          caption: 'The gantry prototype mounted on the table, moved by hand in this clip.',
+          caption: 'The powered gantry prototype mounted on the table.',
         },
       },
       {
@@ -1075,12 +1075,12 @@ export const projects = [
         split: true,
         paragraphs: [
           'The mallet moves on a rail-and-belt gantry. The carriage rides on black aluminium extrusion rails and is pulled by belts that run the length of the table to idler blocks at the far end, with 3D-printed and plate parts built around the rail. I designed the gantry in Fusion 360.',
-          'The prototype is on the table now. So far I have only moved the carriage by hand to check that it slides and that the belts track; no motor drives it yet.',
-          'The motors are 24 V brushed 775 units with Hall encoders. A first bench test on a power supply ran slower than I wanted, and I have not found the cause yet. The motor drivers and power supply are candidates only; nothing is purchased or decided.',
+          'The prototype is on the table now and has been powered up.',
+          'Two brushed 775 motors (8200 rpm) drive the gantry. A first bench test on a power supply ran slower than I wanted, and I have not found the cause yet.',
         ],
         video: {
           src: '/videos/air-hockey-carriage.mp4',
-          caption: 'The mallet carriage sliding along the rail, moved by hand.',
+          caption: 'The mallet carriage sliding along the rail.',
         },
         images: [
           { src: '/images/air-hockey/gantry-2.jpg', caption: 'The blue carriage on the rail, with the belt clamped to it.' },
@@ -1174,12 +1174,12 @@ export const projects = [
         type: 'callout',
         title: 'Status and next steps',
         paragraphs: [
-          'Simulation and perception prototypes run. The hardware is designed or planned, not built. Not done yet: ESP32 firmware, the serial protocol, the tracking filter, a measurement of the real puck speed, and any test of the policy on the physical table.',
+          'Simulation and perception prototypes run. The gantry prototype is built and powered; the electronics are designed but not built. Not done yet: ESP32 firmware, the serial protocol, the tracking filter, a measurement of the real puck speed, and any test of the policy on the physical table.',
         ],
         items: [
           'Measure the real puck speed and mallet limits, then retrain the policy for them',
           'Write the tracking filter with bounce handling and latency compensation',
-          'Decide the motor driver, power supply and controller board, then write the firmware',
+          'Settle the motor driver, power supply and controller board, then write the firmware',
         ],
       },
     ],

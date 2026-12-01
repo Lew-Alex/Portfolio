@@ -288,6 +288,14 @@ export function Gallery({ items = [], carousel = false }) {
 export function Block({ section, index, wide = false }) {
   const num = String(index + 1).padStart(2, '0')
 
+  // A prose section with no video or side image has nothing for a right-hand
+  // column, so it runs the full width instead of leaving that half empty. Long
+  // ones flow into two columns so the lines stay a readable length.
+  const textOnly = section.type === 'prose' && !section.video && !section.sideImage && !section.images?.length
+  const textLength = textOnly
+    ? (section.paragraphs || []).join(' ').length + (section.items || []).join(' ').length
+    : 0
+
   return (
     <Reveal as="section" className={`block${wide ? ' block--wide' : ''}`}>
       <header className="block-head">
@@ -297,7 +305,7 @@ export function Block({ section, index, wide = false }) {
 
       {section.intro && <p className="block-intro">{section.intro}</p>}
 
-      <div className={`block-body${section.type === 'prose' && (section.video || section.sideImage) ? ' block-body-media' : ''}${section.split ? ' block-body-split' : ''}`}>
+      <div className={`block-body${section.type === 'prose' && (section.video || section.sideImage) ? ' block-body-media' : ''}${section.split ? ' block-body-split' : ''}${textOnly ? ' block-body-text' : ''}${textOnly && textLength > 900 ? ' block-body-text-cols' : ''}`}>
         {section.type === 'prose' && section.sideImage && (
           <figure className="block-side-image">
             <a href={section.sideImage.src} target="_blank" rel="noreferrer">

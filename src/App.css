@@ -2027,3 +2027,33 @@
     max-width: none;
   }
 }
+
+/* Text-only sections: full width, not a 62ch column with an empty right half.
+   Long ones flow into two columns so a line never gets much past 70 characters. */
+.block-body-text .prose {
+  max-width: none;
+}
+
+.block-body-text-cols .prose {
+  column-count: 2;
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.block-body-text-cols .prose p,
+.block-body-text-cols .prose .simple-list li {
+  break-inside: avoid;
+}
+
+.block-body-text-cols .prose p:first-child {
+  margin-top: 0;
+}
+
+.block-body-text-cols .prose .prose-links {
+  column-span: all;
+}
+
+@media (max-width: 800px) {
+  .block-body-text-cols .prose {
+    column-count: 1;
+  }
+}
