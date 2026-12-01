@@ -297,7 +297,7 @@ export function Block({ section, index, wide = false }) {
 
       {section.intro && <p className="block-intro">{section.intro}</p>}
 
-      <div className={`block-body${section.type === 'prose' && (section.video || section.sideImage) ? ' block-body-media' : ''}`}>
+      <div className={`block-body${section.type === 'prose' && (section.video || section.sideImage) ? ' block-body-media' : ''}${section.split ? ' block-body-split' : ''}`}>
         {section.type === 'prose' && section.sideImage && (
           <figure className="block-side-image">
             <a href={section.sideImage.src} target="_blank" rel="noreferrer">

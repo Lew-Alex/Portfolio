@@ -38,8 +38,16 @@ export default function Navbar() {
       .filter(Boolean)
     if (!targets.length) return undefined
 
+    const atBottom = () =>
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+
     const observer = new IntersectionObserver(
       (entries) => {
+        // At the very bottom the last link wins, whatever else is intersecting.
+        if (atBottom()) {
+          setActive(targets[targets.length - 1].id)
+          return
+        }
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
@@ -48,7 +56,20 @@ export default function Navbar() {
       { rootMargin: '-90px 0px -55% 0px', threshold: [0, 0.2, 0.5] },
     )
     targets.forEach((t) => observer.observe(t))
-    return () => observer.disconnect()
+
+    // The last section is short, so it can never reach the highlight line:
+    // when the page is scrolled to the bottom, light up the last link instead.
+    const lastId = targets[targets.length - 1].id
+    const onBottom = () => {
+      if (atBottom()) setActive(lastId)
+      else if (window.scrollY < 80) setActive('') // back on the hero: nothing highlighted
+    }
+    window.addEventListener('scroll', onBottom, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onBottom)
+    }
   }, [onHome])
 
   // Close the mobile menu whenever the route changes.

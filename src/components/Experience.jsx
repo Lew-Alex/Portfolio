@@ -71,7 +71,7 @@ export default function Experience() {
                   </div>
 
                   {job.image && (
-                    <figure className="job-thumb">
+                    <figure className={`job-thumb${job.imagePortrait ? ' job-thumb-portrait' : ''}`}>
                       <img src={job.image} alt={job.imageAlt || ''} loading="lazy" decoding="async" />
                     </figure>
                   )}

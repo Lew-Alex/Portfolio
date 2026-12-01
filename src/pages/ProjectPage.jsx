@@ -70,6 +70,7 @@ function RichProjectPage({ project, prev, next }) {
           alt={project.heroCaption || ''}
           caption={project.heroCaption}
           items={project.recognition}
+          label={project.recognitionLabel}
         />
 
         {project.sections.map((section, i) => (
@@ -112,6 +113,7 @@ function SimpleProjectPage({ project, prev, next }) {
           alt={project.heroCaption || ''}
           caption={project.heroCaption}
           items={project.recognition}
+          label={project.recognitionLabel}
         />
 
         {sections.map((section, i) => (
@@ -133,6 +135,15 @@ export default function ProjectPage() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [slug])
+
+  // Give each project its own tab title instead of the site-wide one.
+  useEffect(() => {
+    const original = document.title
+    if (project) document.title = `${project.title} | Alex Lewandowski`
+    return () => {
+      document.title = original
+    }
+  }, [project])
 
   if (!project) {
     return (

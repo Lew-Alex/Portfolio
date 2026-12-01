@@ -581,7 +581,7 @@
 .job-role {
   font-size: var(--fs-h3);
   letter-spacing: -0.02em;
-  max-width: 34ch;
+  max-width: 46ch;
 }
 
 .job-dates {
@@ -1919,7 +1919,7 @@
 
 .prose-figures {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1.5rem;
   margin-top: 1.75rem;
 }
@@ -1947,4 +1947,83 @@
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
+}
+
+/* Figures that follow a floated video start below it, at full width. */
+.block-body-media .prose-figures { clear: both; }
+
+/* Split layout: text on the left, media on the right, vertically centred, so a
+   short column sits in the middle of a tall one instead of leaving a gap. */
+.block-body-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 1.5rem;
+  align-items: center;
+}
+
+.block-body-split > .prose { grid-column: 1; grid-row: 1; }
+
+.block-body-split > .block-video,
+.block-body-split > .block-side-image {
+  grid-column: 2;
+  grid-row: 1;
+  float: none;
+  width: 100%;
+  margin: 0;
+}
+
+.block-body-split > .prose-figures { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+
+/* Tall (portrait) video: cap its height so it does not outgrow the text. */
+.block-body-split .block-video video { max-height: 40rem; background: #0f161c; }
+
+@media (max-width: 800px) {
+  .block-body-split { grid-template-columns: minmax(0, 1fr); }
+  .block-body-split > .prose,
+  .block-body-split > .block-video,
+  .block-body-split > .block-side-image,
+  .block-body-split > .prose-figures { grid-column: 1; grid-row: auto; }
+  .block-body-split > .block-video,
+  .block-body-split > .block-side-image { order: -1; }
+}
+
+/* This photo is a square crop (head to knees) instead of the usual 4:3. */
+.job-thumb-portrait {
+  aspect-ratio: 1 / 1;
+  max-width: 26rem;
+  justify-self: end;
+}
+
+@media (max-width: 800px) {
+  .job-thumb-portrait { justify-self: start; }
+}
+
+/* On phones the meta and tech lines are allowed to wrap: as a single scrolling
+   line they were cut off mid-word with nothing to show there was more. */
+@media (max-width: 640px) {
+  .meta-line,
+  .tech-line {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    white-space: normal;
+    row-gap: 0.35rem;
+  }
+
+  .tech-list {
+    flex-wrap: wrap;
+  }
+}
+
+/* On phones the dates drop under the job title so the title keeps the full width. */
+@media (max-width: 640px) {
+  .job-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .job-role {
+    max-width: none;
+  }
 }

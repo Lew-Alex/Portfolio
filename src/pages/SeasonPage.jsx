@@ -21,6 +21,15 @@ export default function SeasonPage() {
     window.scrollTo({ top: 0 })
   }, [slug])
 
+  // Give each experience page its own tab title instead of the site-wide one.
+  useEffect(() => {
+    const original = document.title
+    if (entry) document.title = `${entry.season.label} | Alex Lewandowski`
+    return () => {
+      document.title = original
+    }
+  }, [entry])
+
   if (!entry) {
     return (
       <article className="detail">
