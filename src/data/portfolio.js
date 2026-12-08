@@ -99,7 +99,8 @@ export const about = {
   bgImage: '/images/about-bg.jpg',
   paragraphs: [
     "I'm a student focused on robotics, including mechanical design, embedded electronics, and control systems. I like building things that move and solving hard hardware problems.",
-    'Most of that has happened on VEX Robotics Team 5225A, where I went from builder to head programmer and designer across four seasons, writing the autonomous routines, designing the mechanisms they ran on, and iterating through the failures in between.',
+    'At the University of Waterloo, I’m on WATonomous’s humanoid team, where I work on perception and machine learning, helping our robot map its surroundings, keep track of where it is, and learn to move its arm.',
+    'Before that, I spent four seasons on VEX Robotics Team 5225A, where I went from builder to head programmer and designer, writing the autonomous routines and designing the mechanisms they ran on.',
     'Outside of robotics, I race competitively as a skipper on a C420, with top 3 regatta finishes and an 11th-place finish at the C420 International Cork Regatta.',
   ],
 }
