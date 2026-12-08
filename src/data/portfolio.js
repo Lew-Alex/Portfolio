@@ -73,8 +73,8 @@ export const profile = {
   intro: [],
 
   // Hero spec rows. Delete a row (or leave it empty) and it disappears.
-  focus: 'Robotics · Embedded systems · Mechanical design',
-  tools: 'Fusion 360 · VEX V5 · ESP32 / Teensy · Raspberry Pi Pico · 3D printing',
+  focus: 'Robot perception & SLAM · Controls · Embedded systems · Mechanical design',
+  tools: 'C++ · Python · ROS 2 · Docker · Fusion 360 · ESP32 / Teensy · 3D printing',
   now: null, // TODO(Alex): what are you building right now? e.g. 'Building a custom robot vacuum'
 
   socials: [
