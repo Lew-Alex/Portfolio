@@ -564,25 +564,6 @@ export const experience = [
           },
           {
             type: 'prose',
-            title: 'Hang software',
-            wide: true,
-            split: true,
-            paragraphs: [
-              'Climbing fast in a match needed help from the code, which I worked on with teammates:',
-            ],
-            items: [
-              'Angle lock: two distance sensors facing a wall set the heading, then the robot holds it so the driver only has to steer forward and sideways.',
-              'Pivot alignment: one wheel locks while the other three swing the robot square against the post, then it drives back into it.',
-              'Balancing: if one side climbs faster, the IMU’s roll reading slows that side until the robot is level. Past about 5° of tilt it would fall.',
-            ],
-            sideImage: {
-              src: '/images/high-stakes/nb-pivot-align.webp',
-              alt: 'Diagram of the robot pivoting around a post with one wheel locked.',
-              caption: 'Pivot alignment against the post.',
-            },
-          },
-          {
-            type: 'prose',
             title: 'Odometry',
             wide: true,
             split: true,
