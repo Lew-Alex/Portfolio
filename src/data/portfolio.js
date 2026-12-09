@@ -1035,7 +1035,7 @@ export const projects = [
     image: '/images/air-hockey/gantry-poster.jpg',
     heroImage: '/images/air-hockey/gantry-poster.jpg',
     tags: ['Reinforcement Learning', 'Computer Vision', 'PCB Design', 'Simulation'],
-    technologies: ['Python', 'PyTorch', 'Pygame', 'OpenCV', 'KiCad', 'Prometheus', 'Fusion 360', 'ESP32'],
+    technologies: ['Python', 'PyTorch', 'Pygame', 'OpenCV', 'KiCad', 'Fusion 360', 'ESP32'],
     liveUrl: null,
     repoUrl: 'https://github.com/Lew-Alex/AirHockeyRobot',
     featured: false,
@@ -1237,7 +1237,7 @@ export const projects = [
         split: true,
         paragraphs: [
           'I designed an 86 × 64 mm, 2-layer breakout board for a Freenove ESP32 WROOM board, which plugs into two sockets and is powered over USB. It has connectors for two motor encoders, two motor outputs (PWM and direction), four limit switches, an e-stop sense input and a spare header. Series resistors and pull-downs hold the motor drivers at a defined input while the ESP32 boots.',
-          'The board is defined in code and generated with Prometheus, then checked with KiCad’s design-rule check and an independent net checker. That checker found a real bug the other checks missed: a helper had replaced a shared net’s pins on each call, so ground and the 3.3 V and 5 V rails each ended up on a single pin while the check reported the board clean. The board has not been ordered, assembled or tested, and I am also considering skipping it for a first prototype.',
+          'The board is defined in code, then checked with KiCad’s design-rule check and an independent net checker. That checker found a real bug the other checks missed: a helper had replaced a shared net’s pins on each call, so ground and the 3.3 V and 5 V rails each ended up on a single pin while the check reported the board clean. The board has not been ordered, assembled or tested, and I am also considering skipping it for a first prototype.',
         ],
         sideImage: {
           src: '/images/air-hockey/pcb-layers.png',
