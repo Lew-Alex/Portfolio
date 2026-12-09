@@ -499,6 +499,103 @@ export const experience = [
               },
             ],
           },
+          // The sections from here to "Code" are condensed from the team's
+          // 2024-25 engineering notebook; the figures are cropped from it.
+          {
+            type: 'prose',
+            title: 'Why an X-drive',
+            wide: true,
+            split: true,
+            paragraphs: [
+              'We picked the drivebase with a weighted decision matrix, counting autonomous ability and maneuverability most. The X-drive scored 36.5, ahead of the H-drive (32.5), square (31), mecanum (29.5) and drop-center (24) drives.',
+              'The catch is that an X-drive is very sensitive to how its weight sits on the four wheels. We laid it out at about 18 × 16.5 inches, leaving room for a mobile goal at one end and a ring mechanism at the other.',
+            ],
+            sideImage: {
+              src: '/images/high-stakes/nb-xdrive-layout.webp',
+              alt: 'Top-down CAD layout of the X-drive with a mobile goal at one end and a ring at the other.',
+              caption: 'The first X-drive layout, with a mobile goal and a ring for scale.',
+            },
+          },
+          {
+            type: 'prose',
+            title: 'Reworking the base for the hang',
+            wide: true,
+            split: true,
+            paragraphs: [
+              'Deciding on a Tier 3 hang meant a heavier robot, so the drivebase went through more versions to make room for it:',
+            ],
+            items: [
+              'Tried gearing down from 400 to 300 rpm. It was slower across the field (3.61 s against 2.80 s) and strafed worse, so we went back.',
+              'Tried half-channels to save weight, then judged them too weak for everything the robot had to do.',
+              'Moved the wheels back one inch, which opened up just enough space for a winch inside the drive.',
+            ],
+            sideImage: {
+              src: '/images/high-stakes/nb-xdrive-module-cad.webp',
+              alt: 'CAD views of an X-drive wheel pod with an omni wheel between two angled plates.',
+              caption: 'CAD of an X-drive wheel pod.',
+            },
+          },
+          {
+            type: 'prose',
+            title: 'How the Tier 3 hang works',
+            wide: true,
+            split: true,
+            paragraphs: [
+              'A piston-latched gear connects the two back drive pods to a capstan winch on each side, so the drive motors do the lifting: 33 W in total. Each winch runs one string to pull its linear slide up and another to pull it down.',
+              'A pivoting hook at the top of each slide pulls the robot up a tier, passive hooks catch it, and the slides reach for the next rung. We climbed the outside of the corner, which is much harder for an opponent to defend than the inside.',
+            ],
+            sideImage: {
+              src: '/images/high-stakes/nb-winch-built.webp',
+              alt: 'Two views of the compact geared winch built into a drive pod.',
+              caption: 'The winch, packed into an X-drive pod.',
+            },
+          },
+          {
+            type: 'spec-grid',
+            title: 'Testing the hang',
+            intro: 'Team tests recorded in the notebook.',
+            specs: [
+              { label: 'First winch', value: 'Two 11 W motors lifted 9 lb at 9.6 in/s' },
+              { label: 'Motor and spool', value: 'Swapping one motor for a 5.5 W cost little; a 1.5 in spool clearly beat a 1 in one' },
+              { label: 'Latch', value: 'Held up to 12 lb of opposing force' },
+              { label: 'Full hang', value: 'After a hook redesign, 5 of 5 climbs succeeded (16.5–18.1 s) with a temporary test spool' },
+              { label: 'Hooks', value: 'Sharpened to bite into the rung, with plastic on top so they could slide sideways and self-align' },
+            ],
+          },
+          {
+            type: 'prose',
+            title: 'Hang software',
+            wide: true,
+            split: true,
+            paragraphs: [
+              'Climbing fast in a match needed help from the code, which I worked on with teammates:',
+            ],
+            items: [
+              'Angle lock: two distance sensors facing a wall set the heading, then the robot holds it so the driver only has to steer forward and sideways.',
+              'Pivot alignment: one wheel locks while the other three swing the robot square against the post, then it drives back into it.',
+              'Balancing: if one side climbs faster, the IMU’s roll reading slows that side until the robot is level. Past about 5° of tilt it would fall.',
+            ],
+            sideImage: {
+              src: '/images/high-stakes/nb-pivot-align.webp',
+              alt: 'Diagram of the robot pivoting around a post with one wheel locked.',
+              caption: 'Pivot alignment against the post.',
+            },
+          },
+          {
+            type: 'prose',
+            title: 'Odometry',
+            wide: true,
+            split: true,
+            paragraphs: [
+              'Two unpowered tracking wheels, one forward and one sideways, plus the IMU give the robot’s position. Every 10 ms the motion is modelled as an arc and added to the running position.',
+              'We tuned the wheel diameter, offset and alignment, then drove a 15-second sample autonomous path at full speed. The tracked position finished only 0.75 inches from where the robot really was.',
+            ],
+            sideImage: {
+              src: '/images/high-stakes/nb-odometry-arc.webp',
+              alt: 'Geometry diagram of the arc model used to compute the change in position.',
+              caption: 'The arc model behind each 10 ms update.',
+            },
+          },
           {
             // Written from the X-Drive branch of 5225A-2024-2025 (52 commits, all
             // mine). Claims here are things the code does; match results are on
