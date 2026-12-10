@@ -108,14 +108,10 @@ export const about = {
 // Skills: grouped the way a hiring reviewer scans them. TODO(Alex): trim or
 // add as your experience changes; keep the groups to three or four.
 export const skills = {
-  Mechanical: [
-    'CAD (Fusion 360, Onshape)',
-    '3D printing / FDM tolerances',
-    'Gear trains & mechanisms',
-    'Design iteration & testing',
-  ],
-  Embedded: ['ESP32', 'Teensy 4.1', 'Raspberry Pi Pico (bare-metal C)', 'VEX V5', 'I2C & custom serial links'],
-  Software: ['C++', 'Python', 'JavaScript', 'ROS2', 'PID & feedforward control', 'State machines', 'Odometry / sensor fusion'],
+  Mechanical: ['CAD (Fusion 360, Onshape)', '3D printing', 'Mechanism design'],
+  'Controls & estimation': ['Motion control', 'PID', 'Sensor fusion', 'Odometry'],
+  Embedded: ['C/C++', 'FreeRTOS', 'ESP32', 'Teensy', 'Motor control', 'I2C & UART', 'PCB design'],
+  Software: ['C++', 'Python', 'ROS 2', 'MuJoCo', 'Git', 'Docker'],
 }
 
 export const experience = [
@@ -1269,23 +1265,21 @@ export const projects = [
     year: '2025–2026',
     status: 'Completed',
     category: 'Competitive Robotics',
-    role: 'Mechanical design · Embedded programming · Localization',
+    role: 'Mechanical design · Embedded programming · Motion control',
     description: 'Autonomous robot built for the World Robot Olympiad.',
     // TODO(Alex): this captioned the photograph it used to show ("The RoboMission
     // robot: ESP32 and Teensy 4.1 split between localization and sensing."), which
     // does not describe a CAD view, so it is hidden. Add a line for the render.
     heroCaption: '',
     details: [
-      "Built for the World Robot Olympiad RoboMission challenge, this robot runs on an ESP32 and Teensy 4.1 working together, with the ESP32 handling sensing, orientation, and higher-level processing while the Teensy 4.1 handles motor control and low-level execution. The boards exchange data over a custom UART serial link. Position tracking runs on a Monte Carlo particle filter, combining wheel odometry and IMU heading with two downward facing color sensors that read the floor against a pre mapped grayscale image of the competition field, correcting drift as the robot moves. A camera module was also integrated for vision based sensing of field elements.",
-      "The field map and particle filter behavior were built and tested in Python before porting the logic to C++ on the ESP32. The chassis and mounting hardware were designed in CAD and 3D printed, keeping the electronics, motors, and sensors compact enough to meet the competition's size limits. Testing involved running the particle filter in simulation first, then validating it on hardware with real sensor noise, tuning the resampling and weighting steps until the estimated position matched the robot's actual path around the field.",
+      'Built for the World Robot Olympiad RoboMission challenge. An ESP32 runs driving, odometry and the mechanisms as FreeRTOS tasks, and a Teensy 4.1 reads the IMU and streams heading to it over a COBS-framed UART link.',
     ],
     highlights: [
-      'Used the Adafruit BNO08x library to read orientation over I2C, converting quaternion rotation vectors into a continuous heading angle and relaying it over a custom COBS-framed serial link between the Teensy and ESP32.',
-      'Built a Monte Carlo particle filter for localization, fusing wheel odometry, IMU heading, and two color sensors reading the floor against a mapped field image.',
-      'Prototyped the particle filter and field map in Python, visualizing particle convergence before porting the logic to C++ on the ESP32.',
-      "Split the robot's compute between an ESP32 running sensor fusion, localization, and motor control, and a Teensy 4.1 dedicated to reading the IMU and relaying heading over serial.",
-      'Integrated a camera module for vision based detection of field elements.',
-      "Designed and 3D printed the chassis in CAD to fit within the competition's size limit.",
+      'Wrote the ESP32 firmware in C on ESP-IDF: motor, encoder, servo and pneumatic drivers, odometry, and motion control.',
+      'Tracked position from a tracking wheel and IMU heading in a 10 ms FreeRTOS task, correcting drift against the field walls.',
+      'Built path following with a look-ahead point, heading control and wheel velocity feedback.',
+      'Wrote an on-board camera pipeline that classifies the colours of the game blocks.',
+      'Wrote a 200-particle Monte Carlo localization filter and tested it in simulation.',
     ],
     image: '/images/wro-robot-1.jpg',
     // Main image in the hero band: the second CAD view.
@@ -1297,16 +1291,19 @@ export const projects = [
     ],
     tags: ['Robotics', 'Autonomous Systems', 'ESP32', 'Odometry & Motion Algorithms'],
     technologies: [
+      'C',
+      'C++',
+      'ESP-IDF',
+      'FreeRTOS',
       'ESP32',
       'Teensy 4.1',
       'BNO085 IMU',
-      'Camera-based object detection',
-      'Monte Carlo particle filter',
+      'Quadrature encoders',
+      'UART + COBS',
       'I2C',
-      'COBS serial framing',
-      'Autodesk Fusion 360',
-      'C++',
+      'Pneumatics',
       'Python',
+      'Autodesk Fusion 360',
     ],
     liveUrl: null,
     repoUrl: 'https://github.com/Lew-Alex/WRO-PiThons-2026',
@@ -1320,7 +1317,7 @@ export const projects = [
       timeline: '2025–2026',
       status: 'Completed',
       team: 'PiThons',
-      role: ['Mechanical design', 'Embedded programming (ESP32 / Teensy 4.1)', 'Localization & sensor fusion'],
+      role: ['Mechanical design', 'Embedded programming (ESP32 / Teensy 4.1)', 'Odometry & motion control'],
     },
     recognition: [
       {
@@ -1335,8 +1332,8 @@ export const projects = [
         type: 'prose',
         title: 'Overview',
         paragraphs: [
-          'Built for the World Robot Olympiad RoboMission challenge, this robot runs on an ESP32 and Teensy 4.1 working together, with the ESP32 handling sensing, orientation, and higher-level processing while the Teensy 4.1 handles motor control and low-level execution. The boards exchange data over a custom UART serial link.',
-          'The field map and particle filter behavior were built and tested in Python before porting the logic to C++ on the ESP32, then validated on hardware with real sensor noise until the estimated position matched the robot’s actual path around the field.',
+          'Built for the World Robot Olympiad RoboMission challenge, where the robot has to run the whole course on its own. It drives on two motors and handles the game pieces with three pneumatic grabbers, a servo lift and a rear arm.',
+          'The work is split across two boards. An ESP32 runs the robot: driving, position tracking, the mechanisms and the run itself. A Teensy 4.1 does one job, reading the IMU and streaming heading to the ESP32.',
         ],
       },
       {
@@ -1344,19 +1341,104 @@ export const projects = [
         title: 'Electronics',
         intro: 'Off-the-shelf parts, custom integration.',
         specs: [
-          { label: 'Microcontrollers', value: 'ESP32 + Teensy 4.1' },
-          { label: 'Inertial sensing', value: 'BNO085 IMU (I2C)' },
-          { label: 'Vision', value: 'Camera-based object detection' },
-          { label: 'Localization', value: 'Monte Carlo particle filter' },
-          { label: 'Floor sensing', value: 'Two downward-facing color sensors' },
+          { label: 'Main controller', value: 'ESP32, firmware in C on ESP-IDF and FreeRTOS' },
+          { label: 'IMU coprocessor', value: 'Teensy 4.1 reading a BNO085 over I2C' },
+          { label: 'Link between boards', value: 'UART at 921,600 baud with COBS framing' },
+          { label: 'Drive', value: 'Two DC motors with quadrature encoders, 5 kHz PWM' },
+          { label: 'Position sensing', value: '38.5 mm tracking wheel, 16,384 counts per revolution' },
+          { label: 'Mechanisms', value: 'Three pneumatic grabbers, servo lift and rear arm' },
+          { label: 'Vision', value: 'Separate ESP32 camera module' },
           { label: 'Chassis', value: 'CAD-designed, 3D printed' },
         ],
       },
       {
         type: 'prose',
-        title: 'How it works',
+        title: 'Sensor drivers and communication',
+        wide: true,
+        split: true,
+        sideImage: {
+          src: '/images/wro/wro-18.jpg',
+          alt: 'Top of the robot showing the ESP32 and Teensy 4.1 boards and their wiring.',
+          caption: 'ESP32 on the left, Teensy 4.1 on the right.',
+        },
         paragraphs: [
-          'Position tracking runs on a Monte Carlo particle filter, combining wheel odometry and IMU heading with two downward facing color sensors that read the floor against a pre-mapped grayscale image of the field, correcting drift as the robot moves.',
+          'Everything the robot knows about its motion comes from drivers written for this build:',
+        ],
+        items: [
+          'Heading: the Teensy requests rotation vectors from the IMU every 5 ms, converts the quaternion to yaw, and unwraps it so turning past 180° does not jump.',
+          'Packets: yaw and the start button are packed into a small binary struct and COBS encoded, so a zero byte always marks the end of a frame and the ESP32 can resynchronize after a bad one.',
+          'Encoders: GPIO interrupts on both edges of both channels decode the quadrature signal, with one reusable driver for all three encoders.',
+          'Outputs: hardware PWM for the motors and servos, with servos stepped gradually where a sudden move would disturb a game piece.',
+        ],
+      },
+      {
+        type: 'prose',
+        title: 'Odometry',
+        wide: true,
+        split: true,
+        sideImage: {
+          src: '/images/wro/wro-21.jpg',
+          alt: 'Tracking wheel with a rotary encoder mounted in the 3D printed chassis.',
+          caption: 'The tracking wheel and its encoder.',
+        },
+        paragraphs: [
+          'A dedicated FreeRTOS task updates the robot’s position every 10 ms. It takes the distance rolled by the tracking wheel and the change in IMU heading, treats the motion as a short arc, corrects for the wheel sitting off the centre of rotation, and rotates the result into field coordinates.',
+          'The pose is protected by a mutex, so the motion code always reads a consistent x, y and heading. Odometry drifts over a long run, so at several points the robot drives into a field wall and resets that coordinate to the known value.',
+        ],
+      },
+      {
+        type: 'prose',
+        title: 'Motion control',
+        wide: true,
+        split: true,
+        video: {
+          src: '/videos/wro-robot-5.mp4',
+          poster: '/images/wro/competition-run-poster.jpg',
+          caption: 'A full run at competition',
+        },
+        paragraphs: [
+          'The autonomous route is written as a series of straight lines and turns in field coordinates:',
+        ],
+        items: [
+          'Line following: the robot projects its position onto the target line and steers toward a point a set distance ahead, so it curves back onto the path when it is off.',
+          'Speed: set from the distance remaining and clamped between a minimum and maximum, then corrected with feedforward plus feedback on each wheel’s measured velocity.',
+          'Turns: PD control on heading, always taking the shorter direction.',
+          'Stopping: every move has a timeout so a blocked robot carries on, and ends with a short active brake that holds the wheels where they stopped.',
+          'A reusable PID controller with an integral limit, dead zone and reset when the error changes sign.',
+        ],
+      },
+      {
+        type: 'prose',
+        title: 'Camera vision',
+        wide: true,
+        paragraphs: [
+          'I also wrote a pipeline that reads the block colours with an ESP32 camera, without a vision library. The competition code in the repository uses the button input instead.',
+        ],
+        items: [
+          'Captures a 640 × 480 frame and thresholds it to black and white.',
+          'Finds each block with a flood fill and filters out regions of the wrong size.',
+          'Averages the colour at the centre of each region and picks the closest of blue, yellow, green or white.',
+          'Sorts the results into a 3 × 4 grid and sends it over UART when asked.',
+        ],
+      },
+      {
+        type: 'prose',
+        title: 'Particle filter localization',
+        wide: true,
+        split: true,
+        video: {
+          src: '/videos/wro-particle-filter.mp4',
+          poster: '/images/wro/particle-filter-poster.jpg',
+          caption: 'Simulation: true path (black), filter estimate (red), odometry alone (orange) and particles (purple).',
+        },
+        paragraphs: [
+          'To correct drift without relying on walls, I added Monte Carlo localization to our C++ code, using a map of the competition field. I tested it in simulation:',
+        ],
+        items: [
+          '200 particles, each moved by the odometry reading plus random noise.',
+          'Each particle is scored by comparing two simulated floor light sensors with what the field map says it should see there.',
+          'The position estimate is the weighted average, and the 50 weakest particles are replaced each step.',
+          'In the simulated run shown, the filter averaged 7 mm of position error, against 59 mm for odometry alone.',
         ],
       },
       {
@@ -1365,26 +1447,6 @@ export const projects = [
         images: [
           { src: '/images/wro-robot-2.jpg', caption: 'Early build, wired up' },
           { src: '/images/wro-robot-3.jpg', caption: 'Pneumatics and control board' },
-        ],
-      },
-      {
-        type: 'callout',
-        title: 'Software',
-        paragraphs: [
-          'The WRO robot used a split embedded architecture, with an ESP32 handling sensing, orientation, and higher-level processing while a Teensy 4.1 handled motor control and low-level execution. I wrote C++ firmware using PlatformIO, Arduino libraries, and ESP-IDF, including FreeRTOS-based timing on the ESP32. The firmware was organized around real-time sensor updates, motor commands, encoder feedback, and autonomous routines.',
-          'I worked directly with hardware communication and data movement between embedded systems. This included configuring I2C devices such as the BNO08x IMU and VL53L0X time-of-flight sensors, implementing UART communication, and serializing sensor data into compact binary packets with COBS framing. I also built and tested sensor drivers, calibration routines, encoder tracking, PWM motor control, and PID loops while paying close attention to timing, packet structure, and reliable real-time updates.',
-          'The software combined wheel odometry, IMU heading, and distance measurements to estimate the robot’s position during autonomous runs. I implemented incremental pose updates, gyro calibration, wall-based corrections, and a particle-filter localization prototype with a Python visualization tool for testing. I also created smaller hardware bring-up projects, including I2C scanners and standalone IMU, encoder, motor, and distance-sensor tests, to validate each subsystem before integrating it into the complete robot.',
-        ],
-        items: [
-          'C++ embedded firmware with PlatformIO, Arduino, and ESP-IDF',
-          'FreeRTOS task timing and real-time data processing on ESP32',
-          'I2C integration for IMUs and time-of-flight distance sensors',
-          'UART communication and COBS-framed binary packet serialization',
-          'Sensor calibration, hardware drivers, and subsystem bring-up',
-          'Encoder-based odometry, IMU integration, and pose estimation',
-          'PWM motor control, PID control, and autonomous motion routines',
-          'Particle-filter localization prototype with Python visualization',
-          'Testing across ESP32, Teensy 4.1, Arduino, and custom electronics',
         ],
       },
       {
