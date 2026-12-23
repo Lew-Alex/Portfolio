@@ -50,11 +50,11 @@ export const profile = {
   name: 'Alex Lewandowski',
   // Hero eyebrow: location · availability
   location: 'Ontario, Canada', // TODO(Alex): narrow to your city if you want
-  availability: 'Available for Winter 2027 internships',
+  availability: 'Available for Fall 2027 internships',
   role: 'Mechatronics Engineering @ University of Waterloo',
   // One line under the name: what you are, not what you want
   headline: 'Robotics · Embedded systems · Mechanical design',
-  tagline: 'Seeking a Winter 2027 internship.',
+  tagline: 'Seeking a Fall 2027 internship.',
   email: 'alexlewandowski08@gmail.com',
   resumeUrl: '/resume.pdf',
   avatar: '/images/avatar.jpg',
