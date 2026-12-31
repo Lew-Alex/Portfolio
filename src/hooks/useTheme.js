@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// The site opens white for everyone, always.
+// The site opens dark for everyone, always.
 //
-// Two things are deliberately ignored here:
-//   - the operating system's dark-mode preference, and
-//   - any dark choice stored from a previous visit.
+// The operating system's colour preference and any choice stored from an
+// earlier visit are deliberately ignored. The toggle flips the theme for as
+// long as you are on the page; it does not survive a reload.
 //
-// The second one matters: a remembered "dark" made the site open dark for a
-// returning visitor even though white is meant to be the default, which reads
-// as the site being broken rather than as a preference being honoured. The
-// toggle still flips the theme for as long as you are on the page; it just does
-// not survive a reload.
+// index.html sets data-theme="dark" too, so there is no white flash on load.
 export default function useTheme() {
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState('dark')
 
   useEffect(() => {
     const root = document.documentElement
@@ -23,7 +19,7 @@ export default function useTheme() {
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0e11' : '#f8f7f4')
 
-    // Clear any choice an earlier build stored, so nothing resurrects dark mode.
+    // Clear any choice an earlier build stored, so nothing overrides the default.
     try {
       window.localStorage.removeItem('theme')
     } catch {
