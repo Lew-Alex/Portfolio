@@ -167,14 +167,27 @@ function AwardsPanel({ items, label }) {
   )
 }
 
-export function HeroBand({ image, alt = '', caption, items = [], label = 'Recognition' }) {
+export function HeroBand({ image, video, alt = '', caption, items = [], label = 'Recognition' }) {
   const awards = normalizeAwards(items)
-  if (!image && !awards.length) return null
-  const paired = Boolean(image && awards.length)
+  if (!image && !video && !awards.length) return null
+  const paired = Boolean((image || video) && awards.length)
 
   return (
     <Reveal as="section" className={`hero-band${paired ? '' : ' hero-band--solo'}`}>
-      {image && (
+      {video && (
+        <figure className="hero-band-figure block-video">
+          <video
+            src={video.src}
+            poster={video.poster}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={video.caption}
+          />
+          {video.caption && <figcaption className="figcaption">{video.caption}</figcaption>}
+        </figure>
+      )}
+      {!video && image && (
         <figure className="hero-band-figure">
           <div className="hero-figure-img">
             <img src={image} alt={alt} loading="lazy" />

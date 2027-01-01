@@ -67,6 +67,7 @@ function RichProjectPage({ project, prev, next }) {
 
         <HeroBand
           image={project.heroImage || project.image}
+          video={project.heroVideo}
           alt={project.heroCaption || ''}
           caption={project.heroCaption}
           items={project.recognition}
@@ -74,7 +75,7 @@ function RichProjectPage({ project, prev, next }) {
         />
 
         {project.sections.map((section, i) => (
-          <Block key={i} section={section} index={i} wide={i === 0} />
+          <Block key={i} section={section} index={i} wide={i === 0 || section.wide} />
         ))}
 
         <CadSection project={project} />
@@ -110,6 +111,7 @@ function SimpleProjectPage({ project, prev, next }) {
 
         <HeroBand
           image={project.heroImage || project.image}
+          video={project.heroVideo}
           alt={project.heroCaption || ''}
           caption={project.heroCaption}
           items={project.recognition}

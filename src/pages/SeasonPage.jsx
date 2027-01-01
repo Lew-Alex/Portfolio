@@ -72,14 +72,15 @@ export default function SeasonPage() {
         </header>
 
         <MetaLine items={[job.dates, job.company, job.role]} />
-        <TechList items={job.tags} label="Working in" />
+        <TechList items={season.tech || job.tags} label="Working in" />
 
         <HeroBand
           image={season.heroImage || season.image}
+          video={season.heroVideo}
           alt={season.heroCaption || ''}
           caption={season.heroCaption}
           items={season.awards}
-          label="Recognition"
+          label={season.awardsLabel || 'Recognition'}
         />
 
         {season.sections?.map((section, i) => (

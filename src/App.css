@@ -1976,7 +1976,7 @@
 .block-body-split > .prose-figures { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
 
 /* Tall (portrait) video: cap its height so it does not outgrow the text. */
-.block-body-split .block-video video { max-height: 40rem; background: #0f161c; }
+.block-body-split .block-video video { max-height: 28rem; background: #0f161c; }
 
 @media (max-width: 800px) {
   .block-body-split { grid-template-columns: minmax(0, 1fr); }
@@ -2010,8 +2010,10 @@
     row-gap: 0.35rem;
   }
 
-  .tech-list {
+  .tech-line > .tech-list {
+    flex: 0 1 auto;
     flex-wrap: wrap;
+    min-width: 0;
   }
 }
 
