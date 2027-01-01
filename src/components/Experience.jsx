@@ -19,7 +19,7 @@ export default function Experience() {
         <SectionHead
           index="02"
           title="Experience"
-          lead="Humanoid perception and SLAM at WATonomous, alongside four seasons of competition robotics with VEX Team 5225A."
+          lead="Humanoid robot learning and perception at WATonomous, after four seasons of competition robotics with VEX Team 5225A."
         />
 
         <ol className="timeline">

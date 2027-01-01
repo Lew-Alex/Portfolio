@@ -13,6 +13,10 @@
 //   { type: 'gallery',    title, items: [{ type: 'image'|'video', src, caption }] }
 //   { type: 'callout',    title, text }
 //
+// Projects and experience pages can set `heroVideo: { src, poster, caption }` to
+// open on a video instead of a picture, and experience pages can set `tech` and
+// `awardsLabel` to replace the job's tags and the "Recognition" label.
+//
 // TODO(Alex): items marked TODO are the ones only you can fill in.
 
 import {
@@ -53,7 +57,7 @@ export const profile = {
   availability: 'Available for Fall 2027 internships',
   role: 'Mechatronics Engineering @ University of Waterloo',
   // One line under the name: what you are, not what you want
-  headline: 'Robotics · Embedded systems · Mechanical design',
+  headline: 'Robot learning & deployment · Autonomy · Embedded systems',
   tagline: 'Seeking a Fall 2027 internship.',
   email: 'alexlewandowski08@gmail.com',
   resumeUrl: '/resume.pdf',
@@ -73,8 +77,8 @@ export const profile = {
   intro: [],
 
   // Hero spec rows. Delete a row (or leave it empty) and it disappears.
-  focus: 'Robot perception & SLAM · Controls · Embedded systems · Mechanical design',
-  tools: 'C++ · Python · ROS 2 · Docker · Fusion 360 · ESP32 / Teensy · 3D printing',
+  focus: 'Robot learning · Sim-to-real · Perception & SLAM · Controls',
+  tools: 'Python · C++ · PyTorch · Isaac Lab · MuJoCo · ROS 2 · Docker · ESP32',
   now: null, // TODO(Alex): what are you building right now? e.g. 'Building a custom robot vacuum'
 
   socials: [
@@ -98,8 +102,8 @@ export const about = {
   // Soft backdrop behind the About section. Set to null to remove it.
   bgImage: '/images/about-bg.jpg',
   paragraphs: [
-    "I'm a student focused on robotics, including mechanical design, embedded electronics, and control systems. I like building things that move and solving hard hardware problems.",
-    'At the University of Waterloo, I’m on WATonomous’s humanoid team, where I work on perception and machine learning, helping our robot map its surroundings, keep track of where it is, and learn to move its arm.',
+    'I train robots to move in simulation and work on getting those skills onto real hardware. I also build the rest of the robot: perception, controls, electronics and mechanical design.',
+    'At the University of Waterloo, I’m on WATonomous’s humanoid team, where I teach our robot to climb over boxes and control its arm, and help it map its surroundings. On the side, I’m building a robot dog and a table that plays air hockey.',
     'Before that, I spent four seasons on VEX Robotics Team 5225A, where I went from builder to head programmer and designer, writing the autonomous routines and designing the mechanisms they ran on.',
     'Outside of robotics, I race competitively as a skipper on a C420, with top 3 regatta finishes and an 11th-place finish at the C420 International Cork Regatta.',
   ],
@@ -108,10 +112,10 @@ export const about = {
 // Skills: grouped the way a hiring reviewer scans them. TODO(Alex): trim or
 // add as your experience changes; keep the groups to three or four.
 export const skills = {
-  Mechanical: ['CAD (Fusion 360, Onshape)', '3D printing', 'Mechanism design'],
-  'Controls & estimation': ['Motion control', 'PID', 'Sensor fusion', 'Odometry'],
-  Embedded: ['C/C++', 'FreeRTOS', 'ESP32', 'Teensy', 'Motor control', 'I2C & UART', 'PCB design'],
-  Software: ['C++', 'Python', 'ROS 2', 'MuJoCo', 'Git', 'Docker'],
+  'Robot learning': ['PPO', 'Imitation learning', 'Policy distillation', 'Domain randomization', 'PyTorch', 'Isaac Lab', 'MuJoCo'],
+  'Autonomy & controls': ['ROS 2', 'SLAM', 'Sensor fusion', 'Odometry', 'Motion control', 'PID'],
+  'Embedded & hardware': ['ESP32', 'Teensy', 'FreeRTOS', 'PCB design', 'CAD (Fusion 360)', '3D printing'],
+  Software: ['Python', 'C++', 'C', 'Git', 'Docker', 'Slurm'],
 }
 
 export const experience = [

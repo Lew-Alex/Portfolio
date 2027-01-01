@@ -10,7 +10,7 @@ export default function Projects() {
         <SectionHead
           index="03"
           title="Projects"
-          lead="Robots, mechanisms and control systems I designed, built and debugged."
+          lead="Robots I’m teaching to move, and the machines I designed and built before them."
         />
 
         <div className="project-index">
