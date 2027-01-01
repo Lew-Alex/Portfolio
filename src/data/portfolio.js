@@ -116,7 +116,7 @@ export const skills = {
 
 export const experience = [
   {
-    role: 'Humanoid Perception & ML Team Member',
+    role: 'Humanoid Perception & Learning Team Member',
     company: 'WATonomous, University of Waterloo',
     image: '/images/pioneer-humanoid-full.webp',
     imageAlt: 'The Pioneer humanoid standing on its support frame in the WATonomous workshop.',
@@ -124,246 +124,205 @@ export const experience = [
     companyUrl: 'https://github.com/WATonomous/pioneer_humanoid',
     dates: 'Sep 2026 – Present',
     location: 'Waterloo, ON',
-    tags: ['ROS 2', 'Python', 'SLAM', 'GTSAM / iSAM2', 'RTAB-Map', 'EVO', 'Docker'],
+    tags: ['Isaac Lab', 'MuJoCo', 'PPO', 'ROS 2', 'GTSAM / iSAM2', 'Python', 'Docker'],
     bullets: [
-      'Developing Pioneer’s SLAM backend with GTSAM and iSAM2, optimizing keyframe poses using visual odometry and loop-closure constraints.',
-      'Built a repeatable RTAB-Map and EVO evaluation workflow for TUM RGB-D datasets and Intel RealSense D455 recordings.',
-      'Created replay, trajectory-export, and ROS bag conversion tools, and tested backend robustness against deliberately incorrect loop closures.',
+      'Trained a whole-body policy that climbs over boxes up to 0.89 m, with 84% success from standing in simulation.',
+      'Raised the arm policy from 50% to 82% success at a 1 mm, 0.2° tolerance in simulation.',
+      'Built SLAM backend and evaluation tools, and turned phone videos of rooms into physics scenes for the robot.',
     ],
+    // Three pages: perception, arm control, whole-body learning.
     details: {
       slug: 'watonomous',
-      label: 'Pioneer · Humanoid perception & SLAM',
+      label: 'Perception · SLAM & reconstruction',
       year: '2026–Present',
-      description: 'Pose-graph optimization, loop-closure experiments, and a repeatable SLAM evaluation pipeline.',
+      description: 'Helping Pioneer work out where it is, and rebuilding real rooms it can be tested in.',
+      image: '/images/watonomous-slam-map.png',
+      heroCaption: 'Point-cloud map and estimated camera path (red) from one SLAM run.',
       repoUrl: 'https://github.com/WATonomous/pioneer_humanoid',
+      tech: ['ROS 2', 'GTSAM / iSAM2', 'RTAB-Map', 'EVO', 'MuJoCo', 'C++', 'Python', 'Docker'],
+      awardsLabel: 'Highlights',
+      awards: [
+        'Pose-graph SLAM backend (GTSAM and iSAM2)',
+        'Repeatable SLAM benchmarks (RTAB-Map, EVO and Docker)',
+        'Phone video to physics room (MuJoCo)',
+      ],
       sections: [
-      {
-        type: 'prose',
-        title: 'Incremental pose-graph backend',
-        paragraphs: [
-          'Working on the backend of Pioneer’s SLAM pipeline using GTSAM and iSAM2. The frontend supplies keyframes and relative visual-odometry measurements; the backend represents keyframe poses as graph variables and adds relative measurements as between factors.',
-          'A prior on the first keyframe anchors the coordinate system. Loop closures add constraints between older and newer keyframes, allowing the optimizer to update the trajectory as new information arrives. The implementation uses measurement covariances and robust loop-closure noise models, with Huber and Cauchy kernels available.',
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'Replay and loop-closure experiments',
-        wide: true,
-        paragraphs: [
-          'Built adapters to load frontend keyframe and loop-closure outputs, replay them through the backend, and export optimized poses for trajectory comparison. Tested with real visual-odometry outputs and deliberately incorrect loop translations of 0.5 m, 10 cm, and 3 cm to examine how the Huber kernel downweights inconsistent constraints.',
-          'Compared frontend and backend trajectories using EVO absolute pose error and position plots. These experiments measure how much a bad loop distorts the output relative to the frontend; they do not establish absolute localization accuracy against independent ground truth.',
-        ],
-        images: [
-          { src: '/images/loop_robustness_translation.png', caption: 'Translation robustness: ATE translation RMSE versus false loop translation error, comparing Gaussian, Huber, and Cauchy noise models.' },
-          { src: '/images/loop_robustness_rotation.png', caption: 'Rotation robustness: ATE rotation RMSE versus false loop rotation error, comparing Gaussian, Huber, and Cauchy noise models.' },
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'SLAM evaluation and benchmarking',
-        sideImage: {
-          src: '/images/watonomous-slam-map.png',
-          alt: 'SLAM point-cloud reconstruction with a red estimated trajectory.',
-          caption: 'Point-cloud reconstruction and estimated trajectory from a SLAM run.',
+        {
+          type: 'prose',
+          title: 'SLAM backend',
+          wide: true,
+          split: true,
+          paragraphs: [
+            'The backend takes keyframes and visual odometry, then uses loop closures to correct drift each time the robot recognises a place it has been.',
+            'One wrong loop closure can bend the whole map. I fed it deliberately wrong ones, from 3 cm to 0.5 m off, and compared noise models that reduce their pull on the path.',
+          ],
+          sideImage: {
+            src: '/images/loop_robustness_translation.png',
+            alt: 'Path error against the size of a false loop closure for Gaussian, Huber and Cauchy noise models.',
+            caption: 'Path error as a false loop closure gets worse, for three noise models.',
+          },
         },
-        paragraphs: [
-          'Created a repeatable workflow to process ROS bags, run RTAB-Map, export trajectories, and evaluate results with EVO absolute and relative pose error. Used trajectory plots to inspect drift and failure cases on TUM RGB-D datasets.',
-          'For D455 recordings without external ground truth, used loop-closure error as a consistency check. Investigated COLMAP as an offline pseudo-ground-truth source, but found orientation limitations that made it unsuitable to treat as true ground truth; RGB-D and visual-inertial alternatives remain under investigation.',
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'Datasets, recording, and ROS tooling',
-        wide: true,
-        paragraphs: [
-          'Developed Dockerized tools for ROS 1 to ROS 2 bag conversion, dataset configuration, topic and frame remapping, trajectory export, and visualization. Worked with TUM RGB-D datasets and Intel RealSense D455 recordings, including camera and IMU data.',
-          'Diagnosed TF connectivity, timestamp synchronization, depth alignment, topic mismatches, and visual-odometry failures across recordings and ROS 2 distributions. Built tooling for D455 data recording to support repeatable experiments.',
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'Real-to-sim: a scanned apartment in MuJoCo',
-        wide: true,
-        split: true,
-        paragraphs: [
-          'Work in progress (December 2026). The goal is to test the Pioneer humanoid in a space that matches a real one, starting with perception and navigation and later locomotion, and then move the scene to Isaac Lab. The pipeline runs from phone video of an apartment, through a 3D reconstruction, to a MuJoCo scene a robot can be placed in.',
-          'The reconstruction itself is an existing tool (Allen Abraham’s 3D-reconstruction-by-iphone: COLMAP, plane-sweep stereo, TSDF fusion). I ran it on three apartment walks and merged them into one mesh of about 765 views and 1.46 M triangles. The scene builder, walking camera and humanoid placement are my additions.',
-        ],
-        video: {
-          src: '/videos/real2sim-apartment.mp4',
-          poster: '/images/real2sim-poster.jpg',
-          caption: 'The scanned apartment in MuJoCo: an orbit around the room, then in to the Pioneer humanoid standing in the scene.',
+        {
+          type: 'spec-grid',
+          title: 'Testing SLAM fairly',
+          specs: [
+            { label: 'Data', value: 'Public TUM RGB-D sets and our own RealSense D455 recordings' },
+            { label: 'Pipeline', value: 'Dockerized: convert the bag, run RTAB-Map, export the path, score it with EVO' },
+            { label: 'Debugging', value: 'Transforms, timestamps, depth alignment and lost odometry across ROS 2 versions' },
+          ],
         },
-      },
-      {
-        type: 'spec-grid',
-        title: 'What I built',
-        specs: [
-          { label: 'Walls', value: 'Footprint outline simplified to straight edges and snapped onto the scan’s wall surface (45 edges, 40 moved by a median of 18 cm), one slab per edge.' },
-          { label: 'Floor and visual mesh', value: 'A graded top-down floor texture with shadows removed, plus the scan inside the outline (about 600 k faces) with ceiling fragments, floating bits and small holes cleaned up.' },
-          { label: 'Collision', value: 'The obstacle map smoothed into a watertight surface and split into 259 convex pieces (CoACD) from 10 furniture groups, ignoring anything under 15 cm. This replaced an earlier block version that caught on stair-steps.' },
-          { label: 'Walking camera', value: 'A head-height camera on a capsule that collides with the scene. It can be keyboard driven, follow waypoints, or follow an A*-planned tour over the occupancy map, and it saves RGB, depth and ground-truth poses. One tour on a remote PC gave 82 frames over 7.4 m.' },
-          { label: 'Humanoid placement', value: 'The Pioneer whole-body model from the WATonomous repo is merged into the scene in its default pose, and only its position and heading change. There is no physics.' },
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'Limits, dead ends and next steps',
-        wide: true,
-        paragraphs: [
-          'The scene scale is estimated, not measured: I scaled it by 1.185 so the kitchen counter reads 0.91 m, a standard height, and have not checked it against a real measurement. The scan is also rough, with ragged curtains, trim and thin furniture legs, and holes in corners the video never saw, because video has no depth and the geometry comes from matching pixels between frames. The humanoid does not walk or fall, and collision hulls are chunky around large furniture.',
-          'Two things I tried and removed: fusing learned depth (ViPE) with our camera poses gave smoother surfaces but a larger, more bent map with about twice the false obstacles and a scale about 15% off the other method, and auto-cleaning curtains and trim with right-angled walls looked cleaner but lost detail.',
-          'Next: measure one real dimension to fix the scale, check the humanoid against doorways and counters, and move the scene to Isaac Lab, which needs an RTX GPU I do not have locally. A teammate suggested an agent that rebuilds single objects, like a desk, as clean CAD models; I have not tried it.',
-        ],
-      },
-      {
-        type: 'prose',
-        title: 'Navigation foundations',
-        paragraphs: [
-          'Built a C++ navigation stack in ROS 2 for a simulated differential-drive robot as part of WATonomous’s autonomous software onboarding. Separate costmap, map-memory, planner, and control nodes connect sensing to motion, with Gazebo providing the simulation and Foxglove used to visualize the robot, maps, and planned path.',
-          'Converted LiDAR ranges into a local occupancy grid and inflated obstacles with a distance-based cost gradient. The map-memory component transforms each local grid into the world frame using the robot’s position and heading, retaining a global map as the robot moves.',
-          'Implemented A-star search across eight-connected grid cells, using a Euclidean heuristic and an obstacle-cost threshold to find a route from the robot to the goal. The resulting cells are converted back into world-coordinate waypoints and published as a ROS path; a failed search returns an empty path so control can stop.',
-          'Used Pure Pursuit to follow the route: find the nearest path point, choose a target beyond the look-ahead distance, transform it into the robot’s frame, and calculate curvature. Linear speed is bounded, and angular velocity is calculated from speed and curvature. Foxglove made it possible to inspect the relationship between obstacles, the planned route, and the robot’s motion during testing.',
-        ],
-        links: [
-          { label: 'Autonomous onboarding · GitHub', href: 'https://github.com/Lew-Alex/Watonomous_Nav_ROS2' },
-        ],
-        video: {
-          src: '/videos/watonomous-navigation.mp4',
-          poster: '/images/watonomous-navigation.jpg',
-          caption: 'Autonomous onboarding submission: the navigation stack running in simulation.',
+        {
+          type: 'prose',
+          title: 'Phone video to a physics room',
+          wide: true,
+          split: true,
+          paragraphs: [
+            'A phone video becomes a MuJoCo room with solid walls and furniture that moves when pushed, so Pioneer can be tested in a copy of a real space.',
+            'The 3D scan comes from a teammate’s open-source tool (Allen Abraham’s 3D-reconstruction-by-iphone). I built the step from scan to physics room: straight walls, collision shapes, object weights, and a guide that lets a coding agent rebuild the furniture as clean parts.',
+          ],
+          video: {
+            src: '/videos/reconstruction-room.mp4',
+            poster: '/images/reconstruction-room-poster.jpg',
+            caption: 'Pioneer in a room rebuilt from phone video. Its legs are animated here; no walking policy is running.',
+          },
         },
-      },
-
+        {
+          type: 'prose',
+          title: 'Navigation',
+          wide: true,
+          split: true,
+          paragraphs: [
+            'A C++ navigation stack in ROS 2 for a simulated wheeled robot. LiDAR fills a cost map, A* plans a route around obstacles, and Pure Pursuit follows it.',
+          ],
+          links: [
+            { label: 'Navigation code · GitHub', href: 'https://github.com/Lew-Alex/Watonomous_Nav_ROS2' },
+          ],
+          video: {
+            src: '/videos/watonomous-navigation.mp4',
+            poster: '/images/watonomous-navigation.jpg',
+            caption: 'The navigation stack running in simulation.',
+          },
+        },
       ],
     },
     seasons: [
       {
         slug: 'watonomous-rl',
-        label: 'Reinforcement learning · PolicyIK',
+        label: 'PolicyIK · Learned arm control',
         year: '2026–Present',
-        description: 'A PPO policy that drives a 7-joint Pioneer arm to target poses in MuJoCo, trained and evaluated in simulation.',
+        description: 'A neural network that moves Pioneer’s 7-joint arm to a target pose, in place of a traditional solver.',
+        image: '/images/policyik/demo-poster.jpg',
+        heroVideo: {
+          src: '/videos/policyik-c60-demo.mp4',
+          poster: '/images/policyik/demo-poster.jpg',
+          caption: 'Five goals in simulation, picked for looking clean. The arm moves faster here than the real one is allowed to.',
+        },
         repoUrl: 'https://github.com/WATonomous/pioneer_humanoid/tree/InverseKinematics_RL',
+        tech: ['PPO', 'Stable-Baselines3', 'MuJoCo', 'Python'],
+        awardsLabel: 'Key results',
+        awards: [
+          { title: '50% → 82% success', note: 'Within 1 mm and 0.2° on 300 random goals' },
+          { title: '0.26 mm median error', note: 'Final tool position' },
+          { title: '93% away from joint limits', note: 'Up from 65%' },
+        ],
         sections: [
           {
             type: 'prose',
-            title: 'PolicyIK: learning inverse kinematics',
+            title: 'How it works',
             wide: true,
             split: true,
             paragraphs: [
-              'PolicyIK is a neural-network policy that does inverse kinematics: given a goal pose for the gripper, it moves the seven joints of Pioneer’s left arm until the tool point sits on the goal, as a closed loop at 30 Hz. It reimplements the PolicyIK paper (Liu et al.) for our arm; it is not a new method.',
-              'I trained it with PPO in MuJoCo. My best model, C60, reaches the paper’s strict tolerance (mean error within 1 mm and 0.2 degrees over the last second) on 82% of 300 random goals, and 93% of goals away from joint limits. The earlier policy (v8) scored 50% and 65%.',
-              'Everything here is simulation, from one training run per configuration. The environment, reward and v8 baseline are the team’s shared work; the investigation below is mine.',
+              'The policy gets a goal pose for the gripper and outputs small joint movements 30 times a second until it arrives. Steps shrink near the goal so the last correction is fine.',
+              'It is our version of the PolicyIK paper (Liu et al.), rebuilt for Pioneer’s arm and trained with PPO in MuJoCo. The environment and first baseline are the team’s shared work; the improvements below are mine.',
             ],
-            video: {
-              src: '/videos/policyik-c60-demo.mp4',
-              poster: '/images/policyik/demo-poster.jpg',
-              caption: 'C60 reaching five goals in simulation. Selected episodes, picked for looking clean, so this shows best-case behaviour. The arm moves faster than the real arm’s software limit allows.',
+            sideImage: {
+              src: '/images/policyik/fig5_reach_sequence.png',
+              alt: 'The arm reaching a goal pose in four steps.',
+              caption: 'Reaching one goal. Red is the target, cyan is the tool.',
             },
-            links: [
-              { label: 'PolicyIK branch · GitHub', href: 'https://github.com/WATonomous/pioneer_humanoid/tree/InverseKinematics_RL' },
-            ],
           },
           {
             type: 'prose',
-            title: 'How the policy controls the arm',
-            wide: true,
-            paragraphs: [
-              'The task is a six-number pose goal for a seven-joint arm, so there are infinitely many joint solutions, plus joint limits, a torso to avoid and a gripper that must also hit the right orientation. Instead of iterating a numerical solver, the policy outputs joint motions step by step. Success is scored as in the paper: over the last second of a 160-step episode (5.3 s), mean position error of 1 mm or less and orientation error of 0.2 degrees or less.',
-              'The policy does not output torques or target angles directly. It outputs seven numbers that the environment accumulates into a joint reference, which is held as the PD target for the next control step. An error-dependent gain makes the steps small near the goal so the final correction is fine. I widened the paper’s gain thresholds to about three times theirs, because on this arm a full step moves the tool 10 to 30 mm and the narrower ramp made the policy overshoot at 1 cm of error.',
-              'The reward combines tracking, progress and cost terms: position and keypoint terms, a bonus each time the error reaches a new best, a dwell bonus for staying inside the tolerance, and costs on action rate, joint velocity and joint limits that grow heavier near the goal so the arm settles instead of jittering. Several of these terms are the team’s additions, each added to fix a specific failure.',
-            ],
-            images: [
-              { src: '/images/policyik/fig5_reach_sequence.png', caption: 'C60 reaching one goal in simulation (red is the goal pose, cyan the tool point).' },
-            ],
-          },
-          {
-            type: 'spec-grid',
-            title: 'What the policy sees',
-            intro: 'A 54-number observation, following the paper. The coarse and fine error blocks give the network a usable signal at both the centimetre and sub-millimetre scales. During training, uniform noise of 0.01 is added to the joint position and velocity channels.',
-            specs: [
-              { label: 'Joint positions (minus rest pose)', value: '7' },
-              { label: 'Joint velocities', value: '7' },
-              { label: 'Goal position', value: '3' },
-              { label: 'Keypoint errors (3 gripper points)', value: '9' },
-              { label: 'Coarse pose error (clipped 1 cm / 20°)', value: '6' },
-              { label: 'Fine pose error (clipped 0.5 mm / 0.25°)', value: '6' },
-              { label: 'Best-so-far error features', value: '2' },
-              { label: 'Command state (reference minus joints)', value: '7' },
-              { label: 'Previous action', value: '7' },
-            ],
-          },
-          {
-            type: 'spec-grid',
-            title: 'Training setup',
-            intro: 'PPO (Stable-Baselines3) with observation normalization. Training episodes are 360 steps with a new goal every 120 steps, so one episode chains several reaches. Half the episodes start near the goal, a quarter use goals within 5% of a joint limit, and a quarter start with one to three joints pinned at a limit, because earlier policies failed mostly when pinned at a limit. Two generations of setup, v8 then C60:',
-            specs: [
-              { label: 'Parallel environments', value: '1 → 7' },
-              { label: 'Network', value: '2 × 64 tanh → 256 × 256 ELU, separate actor and critic' },
-              { label: 'Learning rate', value: '1e-4 → 3e-4, with a KL limit' },
-              { label: 'Batch', value: '8192 steps → 7 × 1024 steps' },
-              { label: 'Initial action noise (std)', value: '0.4 in both' },
-              { label: 'Actions', value: 'clipped to ±1 → not clipped' },
-              { label: 'Final weights', value: 'last → exponential average' },
-              { label: 'Training length', value: 'about 50M → 60M steps' },
-            ],
-          },
-          {
-            type: 'prose',
-            title: 'Why copying the paper stalled, and the fix',
+            title: 'What made it better',
             wide: true,
             split: true,
             paragraphs: [
-              'The paper trains with an action-noise std of 1.0 and an entropy bonus of 0.01. I ran those settings in our setup (run A, and run B with the paper’s step-gain ramp) for 45M steps each. Both stalled 9 to 11 mm from the goal with 0% strict success; the noise had only fallen to about 0.6 to 0.75.',
-              'Rolling out the saved models, the policy reached about 9 mm by step 40, then its mean action fell to nearly zero, while v8 converged to 0.37 mm. With that noise one step moves the tool about 10 mm, which puts a floor of roughly 14 mm under the error. That fits the data, but I tested the fix, not the mechanism.',
-              'Starting the noise at 0.4 with no entropy bonus (run C) reached 73% strict success in 15M steps, against v8’s 55% after about 50M. Starting at 0.2 did worse. I changed several things at once, so I cannot say how much each contributed beyond the noise fix; weight averaging was worth about 5 points.',
+              'With the paper’s settings, training stalled about 10 mm from the goal. The random exploration was so large that each step could knock the arm about 10 mm off.',
+              'Starting with less randomness got past that, reaching 73% success in under a third of the training time the old policy took to reach 55%. More training and averaged weights took it to 82%.',
             ],
             sideImage: {
               src: '/images/policyik/fig2_error_vs_time.png',
-              alt: 'Tool-position error over an episode for v8, C60 and the stalled run.',
-              caption: 'Tool-position error over an episode (median of 60 goals). C60 reaches the 1 mm tolerance about 1.6 s earlier than v8; the stalled run never does.',
-            },
-            images: [
-              { src: '/images/policyik/fig1_action_noise_fix.png', caption: 'Median error and success rate during training. Runs with the paper’s noise settings (red, orange) stall near 10 mm; starting the noise at 0.4 (blue) reaches sub-millimetre error.' },
-            ],
-          },
-          {
-            type: 'prose',
-            title: 'Results',
-            wide: true,
-            split: true,
-            paragraphs: [
-              'Evaluation is deterministic, with one goal per episode and a fixed goal set that training never touches. With 100 to 300 episodes per number, expect 4 to 6 points of noise.',
-              'On 300 random goals, C60 reaches strict success on 82% (v8: 50%). On the 161 goals more than 5% of range from every joint limit it reaches 93% (v8: 65%), and on the 139 goals within 5% of a limit it reaches 69% (v8: 32%). Its median final position error is 0.26 mm (v8: 0.46 mm) and the median rotation error is 0.07 degrees.',
-              'About 8% of C60’s episodes still end more than 20 mm away. In the one failure I traced, the goal sat within 0.2% of a joint limit and the arm stalled about 205 mm away. I did not trace the others, so I can only say failures concentrate near joint limits.',
-            ],
-            sideImage: {
-              src: '/images/policyik/fig3_success_rates.png',
-              alt: 'Strict success rate by goal difficulty for v8, C60 and C60 under a speed cap.',
-              caption: 'Strict success by goal difficulty: v8 and C60, and C60 under a 90°/s speed cap.',
+              alt: 'Tool-position error over an episode for the old policy, the new policy and the stalled run.',
+              caption: 'Error while reaching. The new policy (C60) gets within 1 mm about 1.6 s sooner than the old one (v8).',
             },
           },
           {
             type: 'prose',
-            title: 'Why C60 is not ready for the real arm',
+            title: 'Getting it ready for the real arm',
             wide: true,
             split: true,
             paragraphs: [
-              'The real arm limits joint speed to 90 degrees per second (1.57 rad/s); the simulation has no such limit. Over 15 episodes, C60’s 99th-percentile joint speed is 3.8 rad/s (v8: 1.9), because it was trained without clipping its actions. The simulated torque limits are also above the real caps, and I have not checked them against a datasheet.',
-              'I added an option that caps the reference speed by shrinking the whole action. Applied to C60 without retraining, strict success at 1.57 rad/s falls from 81% to 66% in 160 steps, but only to 82% with 360 steps, so the policy still follows its plan but runs out of time. At 1.0 rad/s it falls to 44%. Fine-tuning under the cap for 5M steps did not help, so I stopped it.',
-              'A from-scratch run with the cap built into training is in progress. When it finishes I will rerun the demo with the speed-capped model.',
+              'The real arm is limited to 90° per second, and this policy goes faster than that. Capping its speed drops success to 66%, or 82% if it also gets more time, so it still knows where to go but runs out of time.',
+              'The next version is trained with the speed limit built in. Most remaining misses are goals close to a joint limit. All results are from simulation, with one training run per setup.',
             ],
             sideImage: {
               src: '/images/policyik/fig4_joint_speed_vs_cap.png',
-              alt: 'Bar chart of 99th-percentile joint speed for v8 and C60 against the real arm’s 1.57 rad/s software cap.',
-              caption: 'C60 moves faster than the real arm’s software speed cap.',
+              alt: 'Joint speed of the old and new policy against the real arm’s speed limit.',
+              caption: 'Joint speed against the real arm’s limit.',
             },
+          },
+        ],
+      },
+      {
+        slug: 'box-vault',
+        label: 'Robot learning · Box vault',
+        year: '2026–Present',
+        description: 'A whole-body policy that walks Pioneer up to a box, climbs over it and carries on.',
+        image: '/images/box-vault/poster.jpg',
+        heroVideo: {
+          src: '/videos/box-vault-demo.mp4',
+          poster: '/images/box-vault/poster.jpg',
+          caption: 'Three box heights in Isaac Sim. A walking policy brings the robot to each box and takes over again after landing. Self-collision is off in this demo.',
+        },
+        repoUrl: 'https://github.com/WATonomous/pioneer_humanoid/tree/alex/box-vault',
+        tech: ['Isaac Lab', 'PPO', 'Motion retargeting', 'Policy distillation', 'Slurm', 'Python'],
+        awardsLabel: 'Key results',
+        awards: [
+          { title: '84% success from standing', note: 'With random physics, pushes and sensor noise' },
+          { title: 'Boxes up to 0.89 m', note: 'From 0.35 m, about waist height at the top end' },
+          { title: 'No motion clip needed', note: 'It runs on its own balance, joints and the box position' },
+        ],
+        sections: [
+          {
+            type: 'spec-grid',
+            title: 'How it was trained',
+            intro: 'Each step removes something a real robot would not have.',
+            specs: [
+              { label: '1 · Copy a human', value: 'Human motion capture is fitted to Pioneer’s body, and a teacher policy learns to follow it.' },
+              { label: '2 · Drop the clip', value: 'A student learns the same moves while seeing only its own body and the box.' },
+              { label: '3 · Toughen it up', value: 'More PPO with pushes, sensor noise and errors in where the box is.' },
+              { label: '4 · Start from standing', value: 'The starting pose shifts from mid-stride to standing as it improves, so a walking policy can hand over to it.' },
+            ],
+          },
+          {
+            type: 'spec-grid',
+            title: 'How it handles trouble',
+            intro: 'Step 3 policy, starting mid-stride, 3,500 attempts per test in simulation.',
+            specs: [
+              { label: 'Clean run', value: '96% get over' },
+              { label: 'Noise and pushes', value: '93%' },
+              { label: 'Box position off by up to 8 cm', value: '93%' },
+              { label: 'Box depths it never trained on', value: '84%' },
+            ],
           },
           {
             type: 'callout',
-            title: 'Limits',
-            paragraphs: [
-              'All results are from simulation, with one training seed per configuration, and many numbers rest on 50 to 300 episodes, so differences of a few points are noise. They are not comparable to the paper’s 93.5% on 4,120 tasks, which used a different arm, simulator, goal sampling and about 20 times the training samples. The tool-point offset and goal workspace box in the code are placeholders to confirm with the team.',
+            title: 'Before the real robot',
+            paragraphs: ['This is simulation only. Three things stand between it and hardware:'],
+            items: [
+              'Motor load: the elbows, wrists and ankles hit their peak torque. An 80% torque version works but copes badly with delay.',
+              'A second simulator: in a rough MuJoCo copy it does not get over the 0.89 m box yet.',
+              'Sensing: a real robot has to measure where the box is and how big it is.',
             ],
           },
         ],
