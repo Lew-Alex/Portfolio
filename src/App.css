@@ -493,7 +493,7 @@
   z-index: -1;
   background-image: var(--about-bg, none);
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   opacity: var(--about-bg-opacity, 0.13);
   mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
